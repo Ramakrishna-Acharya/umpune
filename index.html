@@ -1,194 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Uttaradi Matha Pune</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uttaradi Matha Pune</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-    }
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+}
 
-    /* Top Banner */
-    .banner {
-      width: 100%;
-      height: auto;
-      max-height: 160px;
-	  object-fit: contain;
-    }
+/* ===== Banner (NO CROPPING, NO OVERFLOW) ===== */
+.banner {
+  width: 100%;
+  text-align: center;
+  background: #000;
+}
 
-    /* Navigation */
-    .nav {
-      display: flex;
-      justify-content: center;
-	  gap: 8px;
-	  margin-top: 5px;
-	  flex-wrap: wrap;
-    }
+.banner img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
 
-    .nav button {
-      background: white;
-      border: none;
-      padding: 6px 10px;
-	  font-size: 14px;
-      cursor: pointer;
-      font-weight: bold;
-      border-radius: 5px;
-	  white-space: nowrap;
-    }
+/* ===== NAVIGATION (HORIZONTAL SCROLL - ALWAYS ONE LINE) ===== */
+.nav {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  background: #8B0000;
+  padding: 8px;
+  gap: 8px;
+}
 
-    .nav button:hover {
-      background: #ffd700;
-    }
+.nav button {
+  flex: 0 0 auto;
+  background: white;
+  border: none;
+  padding: 6px 10px;
+  font-size: 14px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
 
-    /* Sections */
-    .section {
-      display: none;
-      padding: 20px;
-    }
+/* ===== SECTIONS ===== */
+.section {
+  display: none;
+  padding: 15px;
+  min-height: 60vh; /* prevents jumping */
+}
 
-    .active {
-      display: block;
-    }
+.active {
+  display: block;
+}
 
-    /* Home Images */
-    .images {
+/* ===== IMAGE GRID ===== */
+.images {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-    }
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
 
-    .images img {
-      width: 100%;
-      max-width: 200px;
-      border-radius: 10px;
-    }
+.images img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+}
 
-    /* Table */
-    table {
-      width: 80%;
-      border-collapse: collapse;
-      margin-top: 20px;
-    }
+/* ===== TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
 
-    table, th, td {
-      border: 1px solid #ccc;
-    }
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+}
 
-    th, td {
-      padding: 10px;
-      text-align: left;
-    }
+/* ===== BUTTONS ===== */
+.whatsapp, .call-btn {
+  display: block;
+  margin-top: 10px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+}
 
-    /* WhatsApp Button */
-    .whatsapp {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 15px;
-      background: #25D366;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-    }
+.whatsapp {
+  background: #25D366;
+}
 
-    /* Floating Chat Icon */
-    .chat-icon {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #8B0000;
-      color: white;
-      padding: 15px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 18px;
-    }
+.call-btn {
+  background: #007BFF;
+}
 
-    /* Mobile */
-    @media (max-width: 768px) {
-      .nav {
-        flex-wrap: wrap;
-      }
-    }
-/* ===== MOBILE FIX (safe override) ===== */
-@media (max-width: 768px) {
-
-  .nav button {
-    text-align: center;
-  }
-
-  /* Banner scaling */
-  .banner {
-    height: 110px !important;
-  }
-
-  /* Images grid tighter for mobile */
-  .images {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .images img {
-    height: 140px !important;
-  }
-
-  /* Table readability */
-  table {
-    font-size: 13px !important;
-  }
-
-  /* General spacing */
-  .section {
-    padding: 12px !important;
-  }
-}  
-	
-  </style>
+/* ===== CHAT ICON ===== */
+.chat-icon {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #8B0000;
+  color: white;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+</style>
 </head>
 
 <body>
 
-  <!-- Banner -->
-  <div class="banner">
+<!-- ===== BANNER ===== -->
+<div class="banner">
   <img src="images/banner.jpg" alt="Banner">
-  </div>
+</div>
 
-  <!-- Navigation -->
-  <div class="nav">
-    <button onclick="showSection('home')">Home</button>
-    <button onclick="showSection('puja')">Puja / Seva</button>
-	<button onclick="showSection('donation')">Donation / Offerings</button>
-    <button onclick="showSection('contact')">Contact Us</button>
-  </div>
+<!-- ===== NAV ===== -->
+<div class="nav">
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('puja')">Puja/Seva</button>
+  <button onclick="showSection('donation')">Contribution / Donation</button>
+  <button onclick="showSection('contact')">Contact</button>
+</div>
 
-  <!-- Home -->
-  <div id="home" class="section active">
-    <h2> Hari Sarvothama, Vayu Jeevothama </h2>
+<!-- ===== HOME ===== -->
+<div id="home" class="section active">
+  <h1 style="color: orange;text-align: center;">Hari Sarvottama, Vayu Jevottama</h1>
 
-    <!-- EDIT THIS TEXT -->
-    <p>
-      <b>Madhwacharya</b>, the 13th-century philosopher and founder of the Dvaita school of philosophy, 
-	  was born in Pajaka, a small village near Udupi in Karnataka, India. To ensure the long-term propagation of his teachings, Madhvacharya, established several Mathas. Uttaradi Matha is one such prominent institutions in the Dvaita Vedanta tradition established by Sri Madhwacharya.<br>
+  <p>
+  <b>Shri. Madhwacharya</b>, the 13th-century philosopher and founder of the Dvaita school of philosophy, 
+	 was born in Pajaka, a small village near Udupi in Karnataka, India. To ensure wide propagation and long-termcontinuations of his teachings, Madhwacharya, established several Mathas. Uttaradi Matha is one such prominent institutions in the Dvaita Vedanta tradition established by Shri Madhwacharya.<br>
 	  
-	  <br><b>The Uttaradi Matha, in Kiwale, Pune</b>, plays a vital role in preserving Dharma,
-      promoting spiritual learning, and conducting religious activities for all devotees and members of the Madhwa community. 
-    </p>
+	  <br><b>Uttaradi Matha, in Kiwale, Pune</b>, plays a vital role in preserving the Madhwa traditions, promoting spiritual learning, and conducting religious activities for all devotees in and around Pune. Regular religious discourses, Bhajans and festival celebrations throughout the year, help maintain and preserve the rich cultural heritage and tradition.
+  </p>
 
-    <!-- Images -->
-    <div class="images">
-      <img src="images/image1.jpeg" alt="Matha Image">
-      <img src="images/image2.jpeg" alt="Matha Image">
-      <img src="images/image3.jpeg" alt="Matha Image">
-    </div>
+  <div class="images">
+    <img src="images/image1.jpg">
+    <img src="images/image2.jpg">
+    <img src="images/image3.jpg">
+    <img src="images/image4.jpg">
   </div>
+</div>
 
-  <!-- Puja / Seva -->
-  <div id="puja" class="section">
-    <h2>Puja / Seva</h2>
-	
-	    <table>
+<!-- ===== PUJA ===== -->
+<div id="puja" class="section">
+  <h2>Puja / Seva</h2>
+  <table>
       <tr>
         <th>Category</th>
         <th>Frequency</th>
@@ -196,36 +162,32 @@
       <tr><td>Daily Puja</td><td> Daily 0800 Hours </td></tr>
       <tr><td>Abhishekam</td><td> Daily 0900 Hours</td></tr>
       <tr><td>Annadanam </td><td> Daily 1300 Hours</td></tr>
-      <tr><td>Special Seva on Festivals</td><td>As per UM Panchang</td></tr>
+      <tr><td>Special Sevas on Festivals</td><td>As per UM Panchang</td></tr>
 	  <tr><td>Satyanarayana Puja</td><td> As arranged by Acharya</td></tr>
     </table>
-	
-  </div>
+</div>
 
+<!-- ===== DONATION ===== -->
 <div id="donation" class="section">
   <h2>Donation / Seva</h2>
 
-  <h3>Scan & Pay (UPI)</h3>
-  <img src="images/qr.jpg" alt="QR Code" style="max-width:300px; width:100%; border-radius:10px;">
+  <h3>Scan & Pay</h3>
+  <img src="images/qr.jpg" style="max-width:300px;width:100%;border-radius:10px;">
 
   <h3>Bank Details</h3>
   <p>
-    <strong>Account Name:</strong> Uttaradi Matha Pune<br>
-    <strong>Bank Name:</strong> XXXXX Bank<br>
-    <strong>Account Number:</strong> XXXXXXXXXX<br>
-    <strong>IFSC Code:</strong> XXXXXXXX<br>
-    <strong>Branch:</strong> Pune
+    Account Name: Uttaradi Matha Pune<br>
+    Bank: XXXXX Bank<br>
+    Account No: XXXXXXXX<br>
+    IFSC: XXXXXXXX
   </p>
 </div>
 
+<!-- ===== CONTACT ===== -->
+<div id="contact" class="section">
+  <h2>Contact</h2>
 
-
-  <!-- Contact -->
-  <div id="contact" class="section">
-    <h2>Contact Us</h2>
-
-    <!-- Acharyas Table -->
-    <table>
+  <table>
       <tr>
         <th>Name</th>
         <th>Contact</th>
@@ -233,39 +195,44 @@
       <tr><td>Pt. Shri Damodar Acharya Deshpande</td><td>+91 88509 66944</td></tr>
       <tr><td>Pt. Shri Gururaj Acharya Deshpande</td><td>+91 97668 51120</td></tr>
       <tr><td>Pt. Shri Shrinivas Acharya </td><td>+91 73382 41296</td></tr>
+	  <tr><td>Pt. Shri Tol Acharya </td><td>+91 9xxxx xxxxx</td></tr>
       <tr><td>Pt. Shri Ruchir Acharya Burli</td><td>+91 95611 54633</td></tr>
+	  <tr><td>Pt. Shri Sudarshan Acharya </td><td>+91 9xxxx xxxxx</td></tr>
+	  <tr><td>Pt. Shri Ganesh Acharya </td><td>+91 9xxxx xxxxx</td></tr>
     </table>
 
-    <!-- Google Map -->
-    <h3>Location</h3>
-    <iframe 
-      src="https://maps.google.com/maps?q=pune&t=&z=13&ie=UTF8&iwloc=&output=embed"
-      width="100%" height="250" style="border:0;">
-    </iframe>
-    
-  </div>
+  <!-- Click to Call -->
+  <a class="call-btn" href="tel:+918850966944">
+    Call Now
+  </a>
 
-  <!-- Chat Icon -->
-  <div class="chat-icon" onclick="openWhatsApp()">
-    💬
-  </div>
+  <!-- WhatsApp -->
+  <a class="whatsapp"
+     href="https://wa.me/918850966944?text=Haraye%20Namaha%20Acharya.%20Can%20you%20help%20with%20"
+     target="_blank">
+     Chat on WhatsApp
+  </a>
 
-  <!-- Script -->
-  <script>
-    function showSection(sectionId) {
-      document.querySelectorAll('.section').forEach(sec => {
-        sec.classList.remove('active');
-      });
-      document.getElementById(sectionId).classList.add('active');
-    }
-  </script>
+  <!-- Map -->
+  <iframe
+    src="https://maps.google.com/maps?q=pune&t=&z=13&ie=UTF8&iwloc=&output=embed"
+    width="100%" height="250" style="border:0;margin-top:10px;">
+  </iframe>
+</div>
 
+<!-- ===== CHAT ICON ===== -->
+<div class="chat-icon" onclick="openWhatsApp()">💬</div>
+
+<!-- ===== SCRIPT ===== -->
 <script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
 function openWhatsApp() {
-  const message = "Haraye Namaha Acharya. Can you help with ";
-  const phone = "918850966944"; //
-  const url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-  window.open(url, "_blank");
+  const msg = "Haraye Namaha Acharya. Can you help with ";
+  window.open("https://wa.me/919999999999?text=" + encodeURIComponent(msg), "_blank");
 }
 </script>
 
